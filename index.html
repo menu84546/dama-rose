@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="فندق داما روز">
+    <title>فندق داما روز | Dama Rose Hotel</title>
+    
+    <!-- PWA Dynamic Manifest -->
+    <link rel="manifest" id="pwa-manifest">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            --primary: #1e293b;
+            --accent: #b8860b; /* لمسة ذهبية خفيفة للفخامة مع الأبيض */
+            --accent-light: rgba(184, 134, 11, 0.1);
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%);
+            color: var(--primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفيات ضبابية ناعمة لإبراز الشفافية */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .orb-1 { width: 400px; height: 400px; background: #ffffff; top: -100px; right: -100px; }
+        .orb-2 { width: 500px; height: 500px; background: #fef3c7; bottom: 10%; left: -150px; }
+        .orb-3 { width: 350px; height: 350px; background: #e0f2fe; top: 40%; right: 10%; }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1200px;
+            border-radius: 20px;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .logo-svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .btn-glass:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 5% 80px;
+            max-width: 1250px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-content {
+            padding: 40px;
+            border-radius: 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            height: 480px;
+        }
+
+        .hero-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .hero-img-wrapper:hover img { transform: scale(1.05); }
+
+        .floating-card {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            padding: 18px 25px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat h4 { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+        .stat span { font-size: 0.8rem; color: var(--primary); font-weight: 600; }
+
+        /* Section Common */
+        section {
+            padding: 70px 5%;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover { transform: translateY(-8px); }
+
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+            background: #ffffff;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.6rem;
+            color: var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+        }
+
+        .feature-card h4 { font-size: 1.15rem; margin-bottom: 10px; }
+        .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* Rooms Grid */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .room-card {
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+
+        .room-card:hover { transform: translateY(-8px); }
+
+        .room-img {
+            height: 240px;
+            position: relative;
+        }
+
+        .room-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .price-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 14px;
+            font-weight: 800;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .price-tag span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+        .room-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-body h4 { font-size: 1.35rem; margin-bottom: 10px; }
+        .room-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.6; }
+
+        .perks {
+            list-style: none;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .perks li {
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+        }
+
+        .perks li i { color: var(--accent); }
+
+        .room-body .btn-primary { margin-top: auto; width: 100%; }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: 15px;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img { transform: scale(1.08); }
+
+        /* Modal (Booking & App Download) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #ffffff;
+            border-radius: 28px;
+            width: 100%;
+            max-width: 520px;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #f1f5f9;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        html[dir="ltr"] .close-modal { left: auto; right: 20px; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+
+        .sham-cash-box {
+            background: #f8fafc;
+            border: 1.5px dashed var(--accent);
+            border-radius: 16px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .wallet-code {
+            background: #ffffff;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.8);
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding-top: 110px; }
+            .nav-links { display: none; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Navbar -->
+    <nav class="glass">
+        <a href="#" class="logo-box">
+            <!-- Custom Luxury SVG Logo for Dama Rose -->
+            <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="92" height="92" rx="24" fill="white" stroke="#B8860B" stroke-width="3"/>
+                <path d="M50 20C58 32 72 36 72 50C72 64 58 76 50 80C42 76 28 64 28 50C28 36 42 32 50 20Z" stroke="#1E293B" stroke-width="3.5"/>
+                <circle cx="50" cy="50" r="10" fill="#B8860B"/>
+                <path d="M35 50H65M50 35V65" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="logo-text">
+                <h1 data-i18n="hotelName">فندق داما روز</h1>
+                <span>DAMA ROSE HOTEL</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#about" data-i18n="navAbout">عن الفندق</a></li>
+            <li><a href="#rooms" data-i18n="navRooms">الغرف والأجنحة</a></li>
+            <li><a href="#gallery" data-i18n="navGallery">معرض الصور</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="btn-glass" onclick="openAppModal()" title="تحميل التطبيق">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span data-i18n="btnApp">التطبيق</span>
+            </button>
+            <button class="btn-glass" onclick="toggleLang()" id="langBtn">
+                <i class="fa-solid fa-globe"></i>
+                <span>EN</span>
+            </button>
+            <button class="btn-primary" onclick="openBookingModal('غرفة ديلوكس فاخرة', 150)">
+                <span data-i18n="btnBookNow">احجز الآن</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content glass">
+            <span class="badge" data-i18n="heroBadge">✨ عنوان الفخامة والضيافة الملكية</span>
+            <h2 data-i18n="heroTitle">إقامة استثنائية في قلب الرقي والهدوء</h2>
+            <p data-i18n="heroDesc">اكتشف تجربة الضيافة الفاخرة في فندق داما روز. غرف وأجنحة مصممة بأناقة عصرية، مسابح بانورامية، وإفطار عالمي مشمول ليمنحك إقامة لا تُنسى.</p>
+            <div class="hero-btns">
+                <a href="#rooms" class="btn-primary" style="text-decoration:none;">
+                    <i class="fa-solid fa-bed"></i>
+                    <span data-i18n="exploreRooms">استكشف الغرف والأجنحة</span>
+                </a>
+                <button class="btn-glass" onclick="openAppModal()">
+                    <i class="fa-brands fa-apple"></i>
+                    <i class="fa-brands fa-android"></i>
+                    <span data-i18n="downloadAppHero">تنزيل تطبيق الفندق</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="hero-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85" alt="Dama Rose Hotel Exterior">
+            <div class="floating-card glass">
+                <div class="stat">
+                    <h4>5★</h4>
+                    <span data-i18n="statStars">تصنيف ملكي</span>
+                </div>
+                <div class="stat">
+                    <h4>24/7</h4>
+                    <span data-i18n="statService">خدمة غرف</span>
+                </div>
+                <div class="stat">
+                    <h4>100%</h4>
+                    <span data-i18n="statPool">مسبح وفطور</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About & Features -->
+    <section id="about">
+        <div class="section-header">
+            <h3 data-i18n="aboutTitle">تجربة متكاملة تفوق التوقعات</h3>
+            <p data-i18n="aboutSub">نجمع بين عراقة الضيافة وأحدث وسائل الراحة العالمية لنضع بين يديك كل ما تحتاجه.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card glass">
+                <div class="feature-icon"><i class="fa-solid fa-water-ladder"></i></div>
+                <h4 data-i18n="feat1Title">مسبح أولمبي وسبا</h4>
+                <p data-i18n="feat1Desc">دخولية مجانية للمسبح الداخلي والخارجي مع جلسات استرخاء وساونا لجميع النزلاء.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="feature-icon"><i class="fa-solid fa-utensils"></i></div>
+                <h4 data-i18n="feat2Title">بوفيه إفطار فاخر</h4>
+                <p data-i18n="feat2Desc">إفطار صباحي مفتوح يضم أشهى المأكولات الشرقية والغربية الطازجة يومياً.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="feature-icon"><i class="fa-solid fa-wifi"></i></div>
+                <h4 data-i18n="feat3Title">إنترنت فائق السرعة</h4>
+                <p data-i18n="feat3Desc">تغطية Wi-Fi مجانية وعالية السرعة في كافة أرجاء الفندق والأجنحة.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="feature-icon"><i class="fa-solid fa-car"></i></div>
+                <h4 data-i18n="feat4Title">موقف سيارات وخدمة VIP</h4>
+                <p data-i18n="feat4Desc">مواقف مؤمنة بالكامل مع خدمة صف السيارات واستقبال خاص من المطار.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms & Suites -->
+    <section id="rooms">
+        <div class="section-header">
+            <h3 data-i18n="roomsTitle">الغرف والأجنحة الفندقية</h3>
+            <p data-i18n="roomsSub">اختر المساحة التي تناسب ذوقك، جميع الأسعار بالدولار الأمريكي وتشمل الضرائب والخدمات.</p>
+        </div>
+
+        <div class="rooms-grid">
+            <!-- Room 1 -->
+            <div class="room-card glass">
+                <div class="room-img">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Deluxe Room">
+                    <div class="price-tag">$150 <span data-i18n="perNight">/ ليلة</span></div>
+                </div>
+                <div class="room-body">
+                    <h4 data-i18n="room1Name">غرفة ديلوكس فاخرة</h4>
+                    <p data-i18n="room1Desc">غرفة رحبة بإطلالة ساحرة على المدينة، سرير كينغ مريح، وتصميم أبيض هادئ يبعث على الاسترخاء.</p>
+                    <ul class="perks">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkPool">دخولية مسبح مجانية</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkBreakfast">فطور بوفيه لشخصين</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkGym">نادي رياضي</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkWifi">واي فاي سريع</span></li>
+                    </ul>
+                    <button class="btn-primary" onclick="openBookingModal('غرفة ديلوكس فاخرة', 150)">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span data-i18n="bookThisRoom">حجز هذه الغرفة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Room 2 -->
+            <div class="room-card glass">
+                <div class="room-img">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Executive Suite">
+                    <div class="price-tag">$280 <span data-i18n="perNight">/ ليلة</span></div>
+                </div>
+                <div class="room-body">
+                    <h4 data-i18n="room2Name">جناح تنفيذي (Executive Suite)</h4>
+                    <p data-i18n="room2Desc">جناح متكامل يضم غرفة نوم رئيسية وصالة استقبال مستقلة مع شرفة بانورامية وحمام رخامي.</p>
+                    <ul class="perks">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkPoolSpa">مسبح + سبا وجاكوزي</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkBreakfast">فطور بوفيه مفتوح</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkLounge">دخول صالة VIP</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkLate">مغادرة متأخرة</span></li>
+                    </ul>
+                    <button class="btn-primary" onclick="openBookingModal('جناح تنفيذي', 280)">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span data-i18n="bookThisRoom">حجز هذا الجناح</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Room 3 -->
+            <div class="room-card glass">
+                <div class="room-img">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80" alt="Royal Suite">
+                    <div class="price-tag">$490 <span data-i18n="perNight">/ ليلة</span></div>
+                </div>
+                <div class="room-body">
+                    <h4 data-i18n="room3Name">الجناح الملكي (Royal Suite)</h4>
+                    <p data-i18n="room3Desc">قمة الفخامة بمساحة 140 متر مربع، غرفتين نوم، صالة طعام، جاكوزي خاص، وخدمة مضيف شخصي 24 ساعة.</p>
+                    <ul class="perks">
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkAll">شامل جميع المرافق</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkFullBoard">فطور + عشاء فاخر</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkButler">مضيف شخصي خاص</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="perkAirport">توصيل مطار VIP</span></li>
+                    </ul>
+                    <button class="btn-primary" onclick="openBookingModal('الجناح الملكي', 490)">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span data-i18n="bookThisRoom">حجز الجناح الملكي</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery">
+        <div class="section-header">
+            <h3 data-i18n="galleryTitle">لقطات من داخل الفندق</h3>
+            <p data-i18n="gallerySub">جولة بصرية في مرافق داما روز المصممة بعناية.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item glass"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" alt="Pool"></div>
+            <div class="gallery-item glass"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80" alt="Lobby"></div>
+            <div class="gallery-item glass"><img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=600&q=80" alt="Restaurant"></div>
+            <div class="gallery-item glass"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Resort View"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass">
+        <p style="font-weight: 700; margin-bottom: 5px;">© 2026 فندق داما روز (Dama Rose Hotel). جميع الحقوق محفوظة.</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">دمشق - سوريا | خدمة الحجوزات الفورية والدفع الإلكتروني</p>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('bookingModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3 style="margin-bottom: 5px;" data-i18n="modalBookTitle">إتمام الحجز والدفع</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;" data-i18n="modalBookSub">سجل بياناتك ليصلك تأكيد الحجز مباشرة من الإدارة.</p>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label data-i18n="lblName">الاسم الكامل</label>
+                    <input type="text" id="guestName" required placeholder="مثال: محمد الحمود">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lblPhone">رقم الهاتف / واتساب</label>
+                    <input type="tel" id="guestPhone" required placeholder="09xxxxxxxx">
+                </div>
+                <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label data-i18n="lblRoom">نوع الغرفة / الجناح</label>
+                        <select id="roomSelect" onchange="updateTotal()">
+                            <option value="غرفة ديلوكس فاخرة|150">غرفة ديلوكس ($150)</option>
+                            <option value="جناح تنفيذي|280">جناح تنفيذي ($280)</option>
+                            <option value="الجناح الملكي|490">الجناح الملكي ($490)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lblNights">عدد الليالي</label>
+                        <input type="number" id="nightsCount" value="1" min="1" max="30" onchange="updateTotal()">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="lblDate">تاريخ الوصول</label>
+                    <input type="date" id="checkInDate" required>
+                </div>
+
+                <!-- Sham Cash Payment Box -->
+                <div class="sham-cash-box">
+                    <div style="font-weight: 800; color: var(--primary); font-size: 0.95rem;">
+                        <i class="fa-solid fa-wallet" style="color: var(--accent);"></i> الدفع عبر شام كاش (Sham Cash)
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">
+                        المبلغ الإجمالي المطلوب: <strong id="totalAmountDisplay" style="color: var(--accent); font-size: 1.1rem;">$150</strong>
+                    </p>
+                    <div class="wallet-code">
+                        <span id="shamWalletNum">0987654321-DAMAROSE</span>
+                        <button type="button" onclick="copyWallet()" style="border:none; background:none; cursor:pointer; color:var(--accent);" title="نسخ">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="form-group" style="margin-top: 10px; margin-bottom: 0; text-align: right;">
+                        <input type="text" id="transactionId" required placeholder="أدخل رقم عملية التحويل في شام كاش هنا...">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px;" id="submitBtn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span data-i18n="confirmBooking">تأكيد الحجز وإرسال الطلب</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- App Download Modal (iOS & Android + Share) -->
+    <div class="modal-overlay" id="appModal">
+        <div class="modal-box" style="text-align: center;">
+            <button class="close-modal" onclick="closeModal('appModal')"><i class="fa-solid fa-xmark"></i></button>
+            <div style="width: 70px; height: 70px; margin: 0 auto 15px; background: #f8fafc; border-radius: 20px; display:flex; align-items:center; justify-content:center; border: 2px solid var(--accent);">
+                <i class="fa-solid fa-hotel" style="font-size: 2rem; color: var(--accent);"></i>
+            </div>
+            <h3 style="margin-bottom: 8px;">تطبيق فندق داما روز الرسمي</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">ثبّت التطبيق على هاتفك للوصول السريع والحجوزات الفورية.</p>
+
+            <!-- Android Direct Install Button -->
+            <button id="installAndroidBtn" class="btn-primary" style="width: 100%; margin-bottom: 12px; background: #0f172a;">
+                <i class="fa-brands fa-android" style="font-size: 1.2rem;"></i>
+                <span>تثبيت مباشر للأندرويد (Android)</span>
+            </button>
+
+            <!-- iOS Instructions Box -->
+            <div style="background: #f8fafc; padding: 15px; border-radius: 16px; text-align: right; margin-bottom: 15px; border: 1px solid #e2e8f0;">
+                <div style="font-weight: 700; margin-bottom: 6px; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-brands fa-apple" style="font-size: 1.2rem;"></i> لمستخدمي الآيفون (iPhone / iOS):
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                    1. افتح الموقع عبر متصفح <strong>Safari</strong>.<br>
+                    2. اضغط على زر <strong>المشاركة (Share)</strong> <i class="fa-solid fa-arrow-up-from-bracket"></i> في الأسفل.<br>
+                    3. اختر <strong>"إضافة إلى الشاشة الرئيسية" (Add to Home Screen)</strong>.
+                </p>
+            </div>
+
+            <!-- Share Link Button -->
+            <button class="btn-glass" style="width: 100%; justify-content: center;" onclick="shareAppLink()">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>مشاركة رابط تحميل التطبيق</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // إعدادات الفايربيس الخاصة بك من الصورة
+        const firebaseConfig = {
+            apiKey: "AIzaSyCoHo6qXD-ZzoxpvjmVPWjjn6NE_hj19rk",
+            authDomain: "restora-a076a.firebaseapp.com",
+            projectId: "restora-a076a",
+            storageBucket: "restora-a076a.firebasestorage.app",
+            messagingSenderId: "1017164362361",
+            appId: "1:1017164362361:web:d0ca2c069d6d6cbac05aa8",
+            measurementId: "G-9C72Z8FMLQ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // تسجيل دخول الزائر تلقائياً ليظهر في لوحة الإدارة (مين فات عالموقع)
+        async function logVisitor() {
+            try {
+                if (!sessionStorage.getItem('visited_damarose')) {
+                    const ua = navigator.userAgent;
+                    let device = "كمبيوتر (Desktop)";
+                    if (/iPhone|iPad|iPod/i.test(ua)) device = "آيفون (iOS)";
+                    else if (/Android/i.test(ua)) device = "أندرويد (Android)";
+
+                    await addDoc(collection(db, "hotel_visitors"), {
+                        device: device,
+                        language: document.documentElement.lang,
+                        timestamp: serverTimestamp(),
+                        page: "الموقع الرئيسي"
+                    });
+                    sessionStorage.setItem('visited_damarose', 'true');
+                }
+            } catch (e) {
+                console.log("Visitor log skipped:", e);
+            }
+        }
+        logVisitor();
+
+        // إرسال الحجز إلى Firebase
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري إرسال الحجز...';
+
+            const roomData = document.getElementById('roomSelect').value.split('|');
+            const nights = parseInt(document.getElementById('nightsCount').value);
+            const total = parseInt(roomData[1]) * nights;
+
+            try {
+                await addDoc(collection(db, "hotel_bookings"), {
+                    guestName: document.getElementById('guestName').value,
+                    guestPhone: document.getElementById('guestPhone').value,
+                    roomType: roomData[0],
+                    nights: nights,
+                    totalUSD: total,
+                    checkInDate: document.getElementById('checkInDate').value,
+                    paymentMethod: "Sham Cash",
+                    transactionId: document.getElementById('transactionId').value,
+                    status: "قيد المراجعة",
+                    createdAt: serverTimestamp()
+                });
+
+                alert("✅ تم إرسال طلب الحجز والدفع بنجاح! سيتواصل معك فريق الاستقبال فوراً.");
+                document.getElementById('bookingForm').reset();
+                closeModal('bookingModal');
+            } catch (error) {
+                alert("❌ حدث خطأ أثناء الإرسال، تأكد من تفعيل Firestore في الفايربيس.");
+                console.error(error);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> تأكيد الحجز وإرسال الطلب';
+            }
+        });
+    </script>
+
+    <!-- UI, Language & PWA Script -->
+    <script>
+        // Dynamic PWA Manifest so it installs cleanly as an App
+        const manifest = {
+            name: "فندق داما روز - Dama Rose Hotel",
+            short_name: "داما روز",
+            start_url: window.location.href,
+            display: "standalone",
+            background_color: "#ffffff",
+            theme_color: "#ffffff",
+            icons: [{
+                src: "data:image/svg+xml;base64," + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#ffffff"/><circle cx="50" cy="50" r="25" fill="#B8860B"/></svg>'),
+                sizes: "512x512",
+                type: "image/svg+xml"
+            }]
+        };
+        document.getElementById('pwa-manifest').setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
+
+        // Android Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        document.getElementById('installAndroidBtn').addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                deferredPrompt = null;
+            } else {
+                alert("لتثبيت التطبيق على أندرويد: اضغط على النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر 'تثبيت التطبيق' أو 'الإضافة إلى الشاشة الرئيسية'.");
+            }
+        });
+
+        // Native Web Share API
+        function shareAppLink() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'تطبيق فندق داما روز - Dama Rose Hotel',
+                    text: 'احجز غرفتك أو جناحك الفاخر الآن في فندق داما روز:',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert("تم نسخ رابط التطبيق والموقع لمشاركته!");
+            }
+        }
+
+        // Modals Control
+        function openBookingModal(roomName, price) {
+            const select = document.getElementById('roomSelect');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value.startsWith(roomName)) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            updateTotal();
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function openAppModal() {
+            document.getElementById('appModal').classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function updateTotal() {
+            const val = document.getElementById('roomSelect').value.split('|');
+            const nights = parseInt(document.getElementById('nightsCount').value) || 1;
+            document.getElementById('totalAmountDisplay').innerText = "$" + (parseInt(val[1]) * nights);
+        }
+
+        function copyWallet() {
+            const num = document.getElementById('shamWalletNum').innerText;
+            navigator.clipboard.writeText(num);
+            alert("تم نسخ رقم محفظة شام كاش: " + num);
+        }
+
+        // Bilingual Translation Dictionary (AR / EN)
+        const translations = {
+            en: {
+                hotelName: "Dama Rose Hotel",
+                navAbout: "About",
+                navRooms: "Rooms & Suites",
+                navGallery: "Gallery",
+                btnApp: "Get App",
+                btnBookNow: "Book Now",
+                heroBadge: "✨ The Address of Royal Luxury",
+                heroTitle: "An Exceptional Stay in the Heart of Elegance",
+                heroDesc: "Discover luxury hospitality at Dama Rose Hotel. Elegantly designed rooms and suites, panoramic pools, and complimentary international breakfast.",
+                exploreRooms: "Explore Rooms & Suites",
+                downloadAppHero: "Download Hotel App",
+                statStars: "Royal Rating",
+                statService: "Room Service",
+                statPool: "Pool & Breakfast",
+                aboutTitle: "Experience Beyond Expectations",
+                aboutSub: "Combining authentic hospitality with world-class modern comforts.",
+                feat1Title: "Olympic Pool & Spa",
+                feat1Desc: "Complimentary access to indoor/outdoor pools, sauna, and relaxation lounges.",
+                feat2Title: "Luxury Breakfast Buffet",
+                feat2Desc: "Daily open breakfast buffet featuring fresh Oriental and Western delicacies.",
+                feat3Title: "High-Speed Wi-Fi",
+                feat3Desc: "Complimentary ultra-fast fiber internet across all rooms and suites.",
+                feat4Title: "VIP Valet & Parking",
+                feat4Desc: "Fully secured parking with valet service and private airport transfers.",
+                roomsTitle: "Rooms & Royal Suites",
+                roomsSub: "Choose your preferred space. All prices are in USD including taxes & pool access.",
+                perNight: "/ night",
+                room1Name: "Luxury Deluxe Room",
+                room1Desc: "Spacious room with charming city views, king bed, and serene white aesthetic.",
+                room2Name: "Executive Suite",
+                room2Desc: "Complete suite with master bedroom, separate living lounge, and panoramic balcony.",
+                room3Name: "Royal Suite",
+                room3Desc: "140 sqm of pure luxury, 2 bedrooms, dining area, private jacuzzi, and 24/7 butler.",
+                perkPool: "Free Pool Access",
+                perkBreakfast: "Buffet Breakfast",
+                perkGym: "Fitness Club",
+                perkWifi: "Fast Wi-Fi",
+                perkPoolSpa: "Pool + Spa & Jacuzzi",
+                perkLounge: "VIP Lounge Access",
+                perkLate: "Late Check-out",
+                perkAll: "All Facilities Included",
+                perkFullBoard: "Breakfast + Dinner",
+                perkButler: "Private Butler",
+                perkAirport: "VIP Airport Transfer",
+                bookThisRoom: "Book This Room",
+                galleryTitle: "Inside Dama Rose",
+                gallerySub: "A visual tour of our carefully crafted facilities.",
+                modalBookTitle: "Complete Booking & Payment",
+                modalBookSub: "Enter your details to receive instant confirmation from management.",
+                lblName: "Full Name",
+                lblPhone: "Phone / WhatsApp",
+                lblRoom: "Room / Suite Type",
+                lblNights: "Nights",
+                lblDate: "Check-in Date",
+                confirmBooking: "Confirm Booking & Pay"
+            }
+        };
+
+        let currentLang = 'ar';
+        const arCache = {};
+
+        function toggleLang() {
+            const html = document.documentElement;
+            const btn = document.getElementById('langBtn').querySelector('span');
+            
+            if (currentLang === 'ar') {
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (!arCache[key]) arCache[key] = el.innerText;
+                    if (translations.en[key]) el.innerText = translations.en[key];
+                });
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                btn.innerText = 'عربي';
+                currentLang = 'en';
+            } else {
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (arCache[key]) el.innerText = arCache[key];
+                });
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                btn.innerText = 'EN';
+                currentLang = 'ar';
+            }
+        }
+    </script>
+</body>
+</html>
